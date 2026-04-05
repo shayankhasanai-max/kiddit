@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kiddit by Pluto Techy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero card">
+        <p class="eyebrow">Kiddit by Pluto Techy</p>
+        <h1>Ask. Chat. Learn.</h1>
+        <p class="hero-copy">A colorful, safe space for curious kids to discuss and grow together.</p>
+      </header>
+
+      <section id="authSection" class="card-grid auth-grid">
+        <div class="card">
+          <h2>Create Account</h2>
+          <p class="muted">Sign up with Gmail, username, and password.</p>
+          <form id="registerForm">
+            <input type="email" id="registerEmail" placeholder="Gmail (example@gmail.com)" required />
+            <input type="text" id="registerUsername" placeholder="Choose a username" required />
+            <input type="password" id="registerPassword" placeholder="Password (8+ chars)" required />
+            <button type="submit">Create Account</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Login</h2>
+          <p class="muted">Use your Gmail or username + password.</p>
+          <form id="loginForm">
+            <input type="text" id="loginIdentifier" placeholder="Gmail or username" required />
+            <input type="password" id="loginPassword" placeholder="Password" required />
+            <button type="submit">Login</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="appSection" class="hidden">
+        <div class="card user-row">
+          <div>
+            <h2 id="welcomeText"></h2>
+            <p class="muted">Safety mode is on. Bad words and contact info are auto-filtered.</p>
+          </div>
+          <button id="logoutBtn" class="outline">Logout</button>
+        </div>
+
+        <div id="dashboardView">
+          <div class="card">
+            <h2>Start a Discussion</h2>
+            <form id="newDiscussionForm">
+              <textarea
+                id="discussionQuestion"
+                placeholder="What do you want to talk about today?"
+                maxlength="500"
+                required
+              ></textarea>
+              <button type="submit">Post Discussion</button>
+            </form>
+          </div>
+
+          <div class="card-grid content-grid">
+            <div class="card">
+              <h2>Chat Questions</h2>
+              <p class="muted">Click a question to open full-screen chat.</p>
+              <div id="discussionsList" class="list"></div>
+            </div>
+
+            <div class="card">
+              <h2>My Activity</h2>
+              <h3>Started by Me</h3>
+              <div id="startedList" class="list compact"></div>
+              <h3>Participated by Me</h3>
+              <div id="participatedList" class="list compact"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="chatScreen" class="chat-screen hidden">
+          <div class="chat-screen-panel">
+            <div class="chat-screen-head">
+              <button id="backToDiscussionsBtn" class="outline">Back</button>
+              <h2>Discussion Chat</h2>
+            </div>
+            <div id="chatQuestionCard" class="list-item"></div>
+            <div id="chatMessages" class="chat-box"></div>
+            <form id="chatMessageForm">
+              <input type="text" id="chatMessageText" maxlength="400" placeholder="Share your thoughts kindly..." required />
+              <button type="submit">Send Reply</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <p id="statusBar" class="status"></p>
+      <p class="brand-note">Made with care by Pluto Techy</p>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
